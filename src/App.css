@@ -1,324 +1,402 @@
-/* Reset و فونت‌ها */
+/* Reset و فونت‌های مدرن */
 * {
   margin: 0;
   padding: 0;
   box-sizing: border-box;
 }
 
-body {
-  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-  min-height: 100vh;
-  direction: rtl;
+:root {
+  --primary: #6366f1;
+  --primary-dark: #4f46e5;
+  --secondary: #f43f5e;
+  --success: #10b981;
+  --warning: #f59e0b;
+  --background: #0f172a;
+  --surface: #1e293b;
+  --text-primary: #f1f5f9;
+  --text-secondary: #94a3b8;
+  --border: #334155;
+  --shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+  --gradient: linear-gradient(135deg, #6366f1, #8b5cf6);
 }
 
+body {
+  font-family: 'Inter', 'Vazirmatn', system-ui, -apple-system, sans-serif;
+  background: var(--background);
+  color: var(--text-primary);
+  min-height: 100vh;
+  direction: rtl;
+  line-height: 1.6;
+}
+
+/* انیمیشن‌های مدرن */
+@keyframes slideIn {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes pulse {
+  0%, 100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.05);
+  }
+}
+
+@keyframes bounce {
+  0%, 20%, 53%, 80%, 100% {
+    transform: translateY(0);
+  }
+  40%, 43% {
+    transform: translateY(-8px);
+  }
+  70% {
+    transform: translateY(-4px);
+  }
+}
+
+/* استایل اصلی اپ */
 .app {
-  max-width: 800px;
+  max-width: 480px;
   margin: 0 auto;
   padding: 20px;
   min-height: 100vh;
+  animation: fadeIn 0.8s ease-out;
 }
 
-/* هدر */
+/* هدر زیبا */
 .app-header {
   text-align: center;
   margin-bottom: 40px;
-  color: white;
+  padding: 30px 0;
+  background: var(--surface);
+  border-radius: 20px;
+  box-shadow: var(--shadow);
+  border: 1px solid var(--border);
+  position: relative;
+  overflow: hidden;
+}
+
+.app-header::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 4px;
+  background: var(--gradient);
 }
 
 .app-header h1 {
-  font-size: 2.5rem;
-  margin-bottom: 10px;
-  text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+  font-size: 2.2rem;
+  font-weight: 700;
+  background: var(--gradient);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  margin-bottom: 8px;
 }
 
 .app-header p {
+  color: var(--text-secondary);
   font-size: 1.1rem;
-  opacity: 0.9;
 }
 
-/* فرم اضافه کردن */
+/* فرم اضافه کردن مدرن */
 .todo-form {
   display: flex;
   gap: 12px;
   margin-bottom: 30px;
-  background: white;
+  background: var(--surface);
   padding: 20px;
-  border-radius: 12px;
-  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+  border-radius: 16px;
+  box-shadow: var(--shadow);
+  border: 1px solid var(--border);
+  animation: slideIn 0.6s ease-out;
 }
 
 .todo-input {
   flex: 1;
-  padding: 15px;
-  border: 2px solid #e1e5e9;
-  border-radius: 8px;
+  padding: 16px 20px;
+  background: rgba(255, 255, 255, 0.05);
+  border: 2px solid var(--border);
+  border-radius: 12px;
   font-size: 16px;
+  color: var(--text-primary);
   outline: none;
   transition: all 0.3s ease;
   font-family: inherit;
 }
 
 .todo-input:focus {
-  border-color: #3498db;
-  box-shadow: 0 0 0 3px rgba(52, 152, 219, 0.1);
+  border-color: var(--primary);
+  box-shadow: 0 0 0 4px rgba(99, 102, 241, 0.1);
+  transform: translateY(-2px);
+}
+
+.todo-input::placeholder {
+  color: var(--text-secondary);
 }
 
 .add-btn {
-  padding: 15px 25px;
-  background: linear-gradient(135deg, #27ae60, #219a52);
+  padding: 16px 24px;
+  background: var(--gradient);
   color: white;
   border: none;
-  border-radius: 8px;
+  border-radius: 12px;
   cursor: pointer;
   font-size: 16px;
   font-weight: 600;
   transition: all 0.3s ease;
   font-family: inherit;
-  min-width: 140px;
+  min-width: 120px;
+  position: relative;
+  overflow: hidden;
+}
+
+.add-btn::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+  transition: left 0.5s;
+}
+
+.add-btn:hover::before {
+  left: 100%;
 }
 
 .add-btn:hover:not(:disabled) {
   transform: translateY(-2px);
-  box-shadow: 0 4px 12px rgba(39, 174, 96, 0.3);
+  box-shadow: 0 8px 25px rgba(99, 102, 241, 0.3);
 }
 
 .add-btn:disabled {
-  background: #bdc3c7;
+  background: #475569;
   cursor: not-allowed;
   transform: none;
   box-shadow: none;
 }
 
-/* کنترل‌ها */
-.controls {
-  background: white;
-  padding: 20px;
-  border-radius: 12px;
-  margin-bottom: 20px;
-  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+.add-btn:disabled::before {
+  display: none;
 }
 
-.filters {
-  display: flex;
-  gap: 10px;
-  margin-bottom: 15px;
-  flex-wrap: wrap;
-}
-
-.filter-btn {
-  padding: 10px 20px;
-  background: #ecf0f1;
-  color: #2c3e50;
-  border: none;
-  border-radius: 6px;
-  cursor: pointer;
-  transition: all 0.3s ease;
-  font-family: inherit;
-  flex: 1;
-  min-width: 120px;
-}
-
-.filter-btn.active {
-  background: #3498db;
-  color: white;
-  transform: translateY(-2px);
-  box-shadow: 0 2px 8px rgba(52, 152, 219, 0.3);
-}
-
-.filter-btn:hover:not(.active) {
-  background: #d5dbdb;
-}
-
-.bulk-actions {
-  display: flex;
-  gap: 10px;
-  flex-wrap: wrap;
-}
-
-.toggle-all-btn, .clear-completed-btn {
-  padding: 10px 15px;
-  border: none;
-  border-radius: 6px;
-  cursor: pointer;
-  transition: all 0.3s ease;
-  font-family: inherit;
-  flex: 1;
-  min-width: 160px;
-}
-
-.toggle-all-btn {
-  background: #f39c12;
-  color: white;
-}
-
-.toggle-all-btn:hover:not(:disabled) {
-  background: #e67e22;
-  transform: translateY(-2px);
-}
-
-.clear-completed-btn {
-  background: #e74c3c;
-  color: white;
-}
-
-.clear-completed-btn:hover:not(:disabled) {
-  background: #c0392b;
-  transform: translateY(-2px);
-}
-
-.toggle-all-btn:disabled, .clear-completed-btn:disabled {
-  background: #bdc3c7;
-  cursor: not-allowed;
-  transform: none;
-}
-
-/* لیست Todos */
+/* لیست کارهای مدرن */
 .todo-list {
-  background: white;
-  border-radius: 12px;
-  overflow: hidden;
-  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
-  margin-bottom: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-bottom: 30px;
 }
 
-/* آیتم Todo */
+/* آیتم‌های زیبا */
 .todo-item {
   display: flex;
-  justify-content: space-between;
   align-items: center;
+  gap: 16px;
   padding: 20px;
-  border-bottom: 1px solid #ecf0f1;
+  background: var(--surface);
+  border-radius: 16px;
+  box-shadow: var(--shadow);
+  border: 1px solid var(--border);
   transition: all 0.3s ease;
-  background: white;
+  animation: slideIn 0.5s ease-out;
+  position: relative;
+  overflow: hidden;
 }
 
-.todo-item:last-child {
-  border-bottom: none;
+.todo-item::before {
+  content: '';
+  position: absolute;
+  right: 0;
+  top: 0;
+  bottom: 0;
+  width: 4px;
+  background: var(--gradient);
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.todo-item:hover::before {
+  opacity: 1;
 }
 
 .todo-item:hover {
-  background: #f8f9fa;
-  transform: translateX(-5px);
+  transform: translateX(-8px);
+  border-color: var(--primary);
 }
 
 .todo-item.completed {
-  background: #f8fff8;
-  opacity: 0.8;
+  background: rgba(16, 185, 129, 0.1);
+  border-color: rgba(16, 185, 129, 0.3);
 }
 
-.todo-content {
-  display: flex;
-  align-items: center;
-  gap: 15px;
-  flex: 1;
-}
-
+/* چک‌باکس مدرن */
 .todo-checkbox {
-  width: 20px;
-  height: 20px;
+  width: 24px;
+  height: 24px;
+  border-radius: 8px;
+  border: 2px solid var(--border);
+  background: rgba(255, 255, 255, 0.05);
   cursor: pointer;
-  accent-color: #27ae60;
+  transition: all 0.3s ease;
+  position: relative;
+  appearance: none;
+  -webkit-appearance: none;
 }
 
+.todo-checkbox:checked {
+  background: var(--success);
+  border-color: var(--success);
+}
+
+.todo-checkbox:checked::after {
+  content: '✓';
+  position: absolute;
+  color: white;
+  font-size: 14px;
+  font-weight: bold;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+}
+
+.todo-checkbox:hover {
+  transform: scale(1.1);
+}
+
+/* متن کار */
 .todo-text {
   flex: 1;
   font-size: 16px;
   cursor: pointer;
   transition: all 0.3s ease;
-  color:#219a52;
-  font-weight: 500;
+  padding: 8px 0;
+  position: relative;
 }
 
 .todo-item.completed .todo-text {
+  color: var(--text-secondary);
   text-decoration: line-through;
-  color: #7f8c8d;
 }
 
-.edit-input {
-  flex: 1;
-  padding: 8px 12px;
-  border: 2px solid #3498db;
-  border-radius: 6px;
-  font-size: 16px;
-  outline: none;
-  font-family: inherit;
+.todo-text::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  right: 0;
+  width: 0;
+  height: 2px;
+  background: var(--gradient);
+  transition: width 0.3s ease;
 }
 
+.todo-item.completed .todo-text::after {
+  width: 100%;
+}
+
+/* دکمه‌های اکشن */
 .todo-actions {
   display: flex;
   gap: 8px;
 }
 
 .edit-btn, .delete-btn {
-  padding: 8px 12px;
+  padding: 10px 14px;
   border: none;
-  border-radius: 6px;
+  border-radius: 10px;
   cursor: pointer;
   transition: all 0.3s ease;
-  font-size: 14px;
-}
-
-.edit-btn {
-  background: #3498db;
-  color: white;
+  font-size: 16px;
+  background: rgba(255, 255, 255, 0.1);
+  color: var(--text-primary);
+  backdrop-filter: blur(10px);
 }
 
 .edit-btn:hover {
-  background: #2980b9;
-  transform: scale(1.1);
-}
-
-.delete-btn {
-  background: #e74c3c;
-  color: white;
+  background: var(--primary);
+  transform: scale(1.1) rotate(5deg);
+  animation: bounce 0.6s ease;
 }
 
 .delete-btn:hover {
-  background: #c0392b;
+  background: var(--secondary);
   transform: scale(1.1);
+  animation: pulse 0.3s ease;
 }
 
-/* حالت خالی */
+/* حالت خالی زیبا */
 .empty-state {
   text-align: center;
   padding: 60px 20px;
-  color: #7f8c8d;
+  background: var(--surface);
+  border-radius: 20px;
+  box-shadow: var(--shadow);
+  border: 2px dashed var(--border);
+  animation: slideIn 0.6s ease-out;
 }
 
 .empty-icon {
   font-size: 4rem;
   margin-bottom: 20px;
-  opacity: 0.5;
+  opacity: 0.7;
+  animation: bounce 2s infinite;
 }
 
 .empty-state h3 {
-  margin-bottom: 10px;
-  color: #2c3e50;
+  font-size: 1.5rem;
+  margin-bottom: 12px;
+  color: var(--text-primary);
 }
 
 .empty-state p {
+  color: var(--text-secondary);
   font-size: 1.1rem;
 }
 
-/* آمار */
+/* آمار پیشرفت مدرن */
 .stats {
-  background: white;
+  background: var(--surface);
   padding: 25px;
-  border-radius: 12px;
-  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+  border-radius: 20px;
+  box-shadow: var(--shadow);
+  border: 1px solid var(--border);
+  animation: slideIn 0.6s ease-out;
 }
 
 .stats h3 {
   text-align: center;
   margin-bottom: 20px;
-  color: #2c3e50;
   font-size: 1.3rem;
+  background: var(--gradient);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
 }
 
 .stats-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  grid-template-columns: repeat(2, 1fr);
   gap: 15px;
   margin-bottom: 20px;
 }
@@ -328,114 +406,193 @@ body {
   justify-content: space-between;
   align-items: center;
   padding: 15px;
-  background: #f8f9fa;
-  border-radius: 8px;
-  border-left: 4px solid #3498db;
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: 12px;
+  border: 1px solid var(--border);
+  transition: transform 0.3s ease;
+}
+
+.stat-item:hover {
+  transform: translateY(-3px);
 }
 
 .stat-label {
   font-weight: 600;
-  color: #2c3e50;
+  color: var(--text-secondary);
+  font-size: 14px;
 }
 
 .stat-value {
   font-weight: 700;
-  font-size: 1.2rem;
+  font-size: 1.3rem;
 }
 
 .stat-value.completed {
-  color: #27ae60;
+  color: var(--success);
 }
 
 .stat-value.active {
-  color: #e74c3c;
+  color: var(--warning);
 }
 
 .stat-value.progress {
-  color: #3498db;
+  color: var(--primary);
 }
 
-/* نوار پیشرفت */
+/* نوار پیشرفت مدرن */
 .progress-bar {
   width: 100%;
-  height: 12px;
-  background: #ecf0f1;
-  border-radius: 6px;
+  height: 8px;
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 10px;
   overflow: hidden;
+  position: relative;
 }
 
 .progress-fill {
   height: 100%;
-  background: linear-gradient(90deg, #27ae60, #2ecc71);
-  border-radius: 6px;
-  transition: width 0.5s ease;
+  background: var(--gradient);
+  border-radius: 10px;
+  transition: width 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+  position: relative;
+  overflow: hidden;
 }
 
-/* فوتر */
+.progress-fill::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.4), transparent);
+  animation: shimmer 2s infinite;
+}
+
+@keyframes shimmer {
+  0% {
+    left: -100%;
+  }
+  100% {
+    left: 100%;
+  }
+}
+
+/* فوتر زیبا */
 .app-footer {
   text-align: center;
-  padding: 20px;
-  color: white;
+  padding: 25px;
   margin-top: 30px;
+  background: var(--surface);
+  border-radius: 16px;
+  box-shadow: var(--shadow);
+  border: 1px solid var(--border);
+  animation: fadeIn 0.8s ease-out;
 }
 
 .app-footer p {
-  margin-bottom: 10px;
+  margin-bottom: 12px;
   font-size: 1.1rem;
+  background: var(--gradient);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
 }
 
 .shortcuts {
   font-size: 0.9rem;
+  color: var(--text-secondary);
   opacity: 0.8;
 }
 
-/* ریسپانسیو */
+/* افکت‌های ویژه برای موبایل */
 @media (max-width: 768px) {
   .app {
     padding: 15px;
-  }
-  
-  .app-header h1 {
-    font-size: 2rem;
-  }
-  
-  .todo-form {
-    flex-direction: column;
-  }
-  
-  .filters {
-    flex-direction: column;
-  }
-  
-  .bulk-actions {
-    flex-direction: column;
-  }
-  
-  .stats-grid {
-    grid-template-columns: 1fr 1fr;
-  }
-  
-  .todo-item {
-    flex-direction: column;
-    gap: 15px;
-    align-items: stretch;
-  }
-  
-  .todo-actions {
-    justify-content: center;
-  }
-}
-
-@media (max-width: 480px) {
-  .stats-grid {
-    grid-template-columns: 1fr;
+    max-width: 100%;
   }
   
   .app-header h1 {
     font-size: 1.8rem;
   }
   
-  .todo-input, .add-btn {
-    font-size: 14px;
+  .todo-form {
+    flex-direction: column;
+  }
+  
+  .stats-grid {
+    grid-template-columns: 1fr;
+  }
+  
+  .todo-item {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 12px;
+  }
+  
+  .todo-actions {
+    justify-content: center;
+  }
+  
+  .todo-item:hover {
+    transform: translateY(-3px);
+  }
+}
+
+/* اسکرول بار زیبا */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--surface);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--gradient);
+  border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--primary-dark);
+}
+
+/* افکت‌های تعاملی */
+.todo-item:active {
+  transform: scale(0.98);
+}
+
+.add-btn:active:not(:disabled) {
+  transform: scale(0.95);
+}
+
+/* انیمیشن برای آیتم‌های جدید */
+@keyframes newItem {
+  0% {
+    opacity: 0;
+    transform: scale(0.8) translateX(20px);
+  }
+  70% {
+    transform: scale(1.05) translateX(-5px);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) translateX(0);
+  }
+}
+
+.todo-item.new {
+  animation: newItem 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* حالت تاریک/روشن (آماده برای توسعه آینده) */
+@media (prefers-color-scheme: light) {
+  :root {
+    --background: #ffffff;
+    --surface: #f8fafc;
+    --text-primary: #1e293b;
+    --text-secondary: #64748b;
+    --border: #e2e8f0;
+    --shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1);
   }
 }
